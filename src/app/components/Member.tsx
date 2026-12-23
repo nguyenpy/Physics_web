@@ -1,15 +1,13 @@
-import Link from "next/link";
-
 const teams = [
   {
-    title: "Advisory",
+    title: "Board of Advisors",
     members: [
-      { name: "Prof. Dr. Arthur Eisenkraft", affiliation: "COSMIC" },
+      { name: "Prof. Dr. Arthur Eisenkraft", affiliation: "Center of Science and Math in Context" },
       {
         name: "Dr. Nicole Guttenberg",
         affiliation: "STE Program Director, BPS Department",
       },
-      { name: "Dr. Casandra Gonzalez", affiliation: "Science Euducation Specialist at DESE" },
+      { name: "Dr. Casandra Gonzalez", affiliation: "Science Education Specialist at DESE" },
       {
         name: "Prof. Dr. Lisa Gonsalves",
         affiliation: "Department of Curriculum and Instruction, UMB",
@@ -19,14 +17,14 @@ const teams = [
   {
     title: "Project PI Team",
     members: [
-      { name: "Prof. Dr. Tej Dalvi", affiliation: "" },
-      { name: "Prof. Dr. Pat Paugh", affiliation: "" },
+      { name: "Dr. Tej Dalvi", affiliation: "Associate Professor of Science Education" },
+      { name: "Dr. Pat Paugh", affiliation: "Professor Emerita of Education" },
     ],
   },
   {
     title: "Student Support",
     members: [
-      { name: "Savvy Demers", affiliation: "UMB" },
+      { name: "Savvy Demers", affiliation: "Physics teacher, BPS; PhD candidate, UMB" },
       { name: "Thai Nguyen", affiliation: "Student Software Enginneer" },
     ],
   },
@@ -82,30 +80,30 @@ const Member = () => {
           </svg>
         </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-[1fr_2fr] md:grid-rows-2">
+        <div className="mt-6 grid gap-5 md:grid-cols-[1.4fr_1fr] md:grid-rows-2">
           {teams.map((team) => (
             <section
               key={team.title}
               className={`h-full rounded-3xl border border-blue-300/80 bg-white/65 p-5 
               hover:-translate-y-2 transition-all ease-in-out duration-200
               shadow-2xl shadow-blue-700 backdrop-blur-sm sm:p-6  ${
-                team.title === "Advisory"
-                  ? "md:col-start-2 md:row-start-1 md:row-span-2  "
+                team.title === "Board of Advisors"
+                  ? "md:col-start-2 md:row-start-1 md:row-span-2 md:p-4 lg:p-5  "
                   : team.title === "Project PI Team"
-                    ? "md:col-start-1 md:row-start-1"
-                    : "md:col-start-1 md:row-start-2"
+                    ? "md:col-start-1 md:row-start-1 md:p-7 lg:p-8"
+                    : "md:col-start-1 md:row-start-2 md:p-7 lg:p-8"
               }`}
             >
               <h3 className="mb-5 border-b border-blue-200 pb-4 text-2xl font-extrabold tracking-tight text-blue-950">
                 {team.title}
               </h3>
-              <ul className="grid gap-4">
+              <ul className="grid gap-4 ">
                 {team.members.map((member, index) => (
                   <li
                     key={member.name}
                     className=" relative 
                     overflow-hidden rounded-2xl border border-blue-200
-                     bg-white/90 p-4 shadow-sm transition-all 
+                     bg-white/90 p-4 shadow-sm transition-all
                      duration-300 ease-in-out hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <div
@@ -120,11 +118,11 @@ const Member = () => {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <div className="min-w-0">
-                        <p className="font-bold leading-snug text-blue-950 transition-colors duration-500 group-hover:text-white">
+                        <p className={`${team.title === "Board of Advisors" ? "" : "text-lg"} font-bold leading-snug text-blue-950 transition-colors duration-500 group-hover:text-white`}>
                           {member.name}
                         </p>
                         {member.affiliation && (
-                          <p className="mt-1 text-sm leading-snug text-blue-800 transition-colors duration-500 group-hover:text-blue-100">
+                          <p className={`${team.title === "Board of Advisors" && " " ? "text-sm" : "text-lg"} mt-1 leading-snug text-blue-800 transition-colors duration-500 group-hover:text-blue-100`}>
                             {member.affiliation}
                           </p>
                         )}
@@ -139,27 +137,9 @@ const Member = () => {
 
         <div className="mt-7 flex flex-col 
         gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-blue-950 font-semibold ">
-            Always welcoming new members who wants to make science become more accesible 
+          <p className="text-lg text-blue-950 font-bold sm:text-xl ">
+            Welcoming interested teachers, educators and researchers interested in making science accessible to all learners.
           </p>
-
-          <div className="relative shrink-0">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none 
-              absolute left-1/2 top-10 h-[20rem] w-[20rem] -translate-x-90 translate-y-8 
-              rounded-full bg-blue-950 blur-3xl  transition-all ease-in-out"
-            />
-            <Link
-              href="/fellows"
-              className="relative z-10 inline-flex w-fit items-center rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 px-5 py-3 text-base font-bold text-white shadow-lg shadow-blue-950/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-900/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-950"
-            >
-              Explore projects
-              <span aria-hidden="true" className="ml-2 text-lg">
-                →
-              </span>
-            </Link>
-          </div>
         </div>
       </div>
     </section>

@@ -9,6 +9,8 @@ type Toast = {
   message: string;
 };
 
+const contactRecipient = "Tejaswini.Dalvi@umb.edu";
+
 const Contact = () => {
   const [isSending, setIsSending] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -41,6 +43,25 @@ const Contact = () => {
         message: "Thanks for reaching out. Your message has been sent.",
       });
     } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message.toLowerCase().includes("not configured")
+      ) {
+        const name = String(formData.get("name"));
+        const email = String(formData.get("email"));
+        const message = String(formData.get("message"));
+        const subject = "STLT Science Program inquiry";
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+        window.location.href = `mailto:${contactRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        form.reset();
+        setToast({
+          type: "success",
+          message: "Your email app is opening with Tejaswini as the recipient.",
+        });
+        return;
+      }
+
       setToast({
         type: "error",
         message:
@@ -70,8 +91,8 @@ const Contact = () => {
             Interested in the work?
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-blue-100">
-            Have a question or want to learn more about the program? Send our
-            team a message.
+            Have questions or want to learn more? Send a message directly to
+            Tejaswini Dalvi at {contactRecipient}.
           </p>
 
           <div aria-hidden="true" className="relative mt-8 h-56 max-w-xl">
@@ -88,7 +109,7 @@ const Contact = () => {
               Driven?
             </span>
             <span className="absolute left-[62%] top-[8rem] -rotate-6 font-mono text-2xl font-black text-sky-200 sm:text-3xl">
-              Determine?
+              Determined?
             </span>
             <span className="absolute left-[15%] top-[12rem] 
             rotate-2 font-sans text-lg font-bold text-blue-300 sm:text-xl">
@@ -141,7 +162,7 @@ const Contact = () => {
             disabled={isSending}
             type="submit"
           >
-            {isSending ? "Sending…" : "Send message"}
+            {isSending ? "Sending…" : "Send to Tejaswini"}
           </button>
         </form>
       </div>

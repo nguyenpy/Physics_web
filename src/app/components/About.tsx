@@ -102,9 +102,11 @@ const About = () => {
               </p>
               <h2
                 ref={headingRef}
-                className="text-4xl font-black tracking-tight text-slate-900 sm:text-5xl"
+                className="text-4xl font-black tracking-normal text-slate-900 sm:text-3xl"
               >
-                Building teacher leadership in science education
+                Creating Science Teacher Leaders. <br/>
+                Creating Collaborative Learning Community. <br/>
+                Improving Teacher Facilitation for Scientific Sensemaking.
               </h2>
 
               <div className="mt-6 flex flex-wrap gap-2">
@@ -127,10 +129,10 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="mt-5 max-w-xl text-lg leading-relaxed text-slate-700 sm:text-xl"
+                className="mt-5 max-w-xl text-xl leading-relaxed text-slate-700 sm:text-2xl font-semibold"
               >
-                Teacher leaders investigate classroom challenges, test ideas in
-                practice, and share what works across schools.
+                Teachers investigate classroom challenges, 
+                design and test scaffolds to address those, and share what works.
               </motion.p>
             </div>
 

@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-const recipient = "anhthai13052005@gmail.com";
+const recipient = "Tejaswini.Dalvi@umb.edu";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {

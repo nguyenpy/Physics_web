@@ -15,11 +15,11 @@ const Footer = () => {
             href="#top"
             className="text-2xl font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            STLT{" "}
-            <span className="font-medium text-blue-200">Science Program</span>
+            SLTL{" "}
+            <span className="font-medium text-blue-200">Science Literacy Teacher Leadership Program</span>
           </a>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-blue-100">
-            Making science become more approachable though classroom and leadership.
+            A research-informed, teacher-led professional learning experiencexs
           </p>
         </div>
 

@@ -11,7 +11,6 @@ import Link from "next/link";
 
 const Fellows = () => {
   const reduceMotion = useReducedMotion() ?? false;
-  const [openQuotes, setOpenQuotes] = useState<Set<string>>(() => new Set());
   const [activeYear, setActiveYear] = useState<1 | 2>(1);
 
   const teacherFellows = [
@@ -19,34 +18,28 @@ const Fellows = () => {
       name: "Christa Iwanowski",
       image: ChristaImage,
       alignment: "left",
-      school: "Teaches at Mattahunt Elementary",
-      scaffold: "Reasoning Scaffold",
+      school: "Teacher Fellow, K-4 STEM Specialist, Mattahunt Elementary School, BPS",
+      scaffoldSlug: "christa",
       quote:
-        "I teach STEM. I see each class once a week. Each project starts with reading a book and ends with some reflection questions. Lots of engineering projects.",
-      description:
-        "Sequenced, intentional questions during hands-on design tasks help students move beyond recalling what they did to explain why, add reasons to their ideas, and take part in discussion-based inquiry.",
+        "I've always focused on 21st century skills when thinking about my STEM lessons. Critical thinking, collaboration, communication, and teaching. The students need to be able to express their opinion and support it with a reason. This is an important skill for them and an area I felt was lacking. Working with the STLT program gave me the time and support to focus on these essential skills. Focus on what mattered to me and student learning.",
     },
     {
       name: "Jihan Mehideen",
       image: JihanImage,
       alignment: "right",
-      school: "Teaches at Higginson-Lewis K-8 School, BPS",
-      scaffold: "Notetaking Scaffold",
+      school: "Teacher Fellow, 5-4 inclusion-science and math, Higginson-Lewis K-8 School, BPS",
+      scaffoldSlug: "jihan",
       quote:
-        "I teach science and math in my homeroom. ELA standards are part of my daily focus to help the students produce work “correctly”. One of the whole school’s goals this year is to improve writing by at least 20% so writing daily in science and math class is a must.",
-      description:
-        "Regular science journaling supported by teacher modeling, drawing-first prompts, encouraging responses to student drawings, supportive non-punitive norms, monthly check-ins, self-assessment, and opportunities to revise writing.",
+        "Certain aspects of my classroom practice and student learning were bothering me for long. Work on STLT allowed me to focus on what I wanted to. I was heard and valued as a teacher and it made a huge difference.",
     },
     {
       name: "Jack McLarnon",
       image: JackImage,
       alignment: "left",
-      school: "Teaches at Russell Elementary",
-      scaffold: "Activator for Scientific Inquiry through Literacy",
+      school: "Teacher Fellow, Elementary ESL Teacher, Russell Elementary, BPS",
+      scaffoldSlug: "jack",
       quote:
-        "I support students with literacy and language. Usually this is focused on ELA, but the Focus curriculum also brings in a lot of science. Also, inquiry uses language to share ideas.",
-      description:
-        "Colorful visuals, prompts, and routines such as morphemic vocabulary analysis prepare students to access academic language, ask questions, and engage with upcoming science texts.",
+        "I am an ESL teacher in BPS, working with multilingual learners in grades 3-5. My focus was on inquiry-based theory when engaged with science texts. A very scientific goal that I could pursue only because this program asked me what I wanted. STLT has also empowered me to take ideas from fellow teachers. I found this valuable experience for me in my third-grade classroom.",
     },
   ];
   const additionalTeacherNames = [
@@ -68,8 +61,8 @@ const Fellows = () => {
           initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative mt-10 flex min-h-72 flex-1 flex-col items-center justify-center overflow-hidden rounded-3xl border border-amber-200/60 bg-white/10 
-        p-6 text-center shadow-xl backdrop-blur-sm sm:mt-12 sm:p-12"
+          className="relative mt-8 flex min-h-56 flex-1 flex-col items-center justify-center overflow-hidden rounded-3xl border border-amber-200/60 bg-white/10 
+        p-4 text-center shadow-xl backdrop-blur-sm sm:mt-10 sm:p-8"
         >
           <div
             aria-hidden="true"
@@ -170,19 +163,18 @@ const Fellows = () => {
           </div>
           <h1
             aria-label="What We Do"
-            className="relative z-10 flex flex-col items-center f
-            ont-semibold leading-[0.78] tracking-[-0.06em]
+            className="relative z-10 flex flex-col items-center font-semibold leading-[0.78] tracking-[-0.06em]
              text-white [text-shadow:5px_3px_0_rgba(234,179,8,0.65),0_0_18px_rgba(250,204,21,0.25)]"
           >
             <motion.span
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.15 }}
-              className="relative z-10 block text-[clamp(3rem,18vw,14rem)]"
+              className="relative z-10 block text-[clamp(2.5rem,14vw,10rem)]"
             >
-              OUR
+              TEACHER
             </motion.span>
-            <span className="-mt-[0.06em] flex items-center gap-[0.18em] text-[clamp(3rem,18vw,14rem)]">
+            <span className="-mt-[0.06em] flex items-center gap-[0.18em] text-[clamp(2.5rem,14vw,10rem)]">
               <motion.span
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -195,20 +187,19 @@ const Fellows = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.45 }}
               >
-                ACTIONS
+                PROJECTS
               </motion.span>
             </span>
           </h1>
           <p className="relative z-10 mt-6 text-[10px] font-semibold uppercase tracking-[0.3em]
            text-blue-950 sm:mt-8 sm:text-xs border-2 border-blue-950 p-3 rounded-xl ">
-            TOGETHER <span className="mx-2 text-yellow-700">·</span> WE 
-            <span className="mx-2 text-yello2-700">·</span> ARE 
-            <span className="mx-2 text-yellow-700">·</span> SCIENCE
+            TOGETHER <span className="mx-2 text-yellow-700">·</span> WE
+            <span className="mx-2 text-yellow-700">·</span> LEAD
           </p>
         </motion.div>
 
         <section
-          aria-labelledby="teacher-fellows-heading"
+          aria-label="Teacher fellows"
           className="mt-12 rounded-3xl border border-white/40 bg-white/10 p-6 shadow-xl backdrop-blur-sm sm:p-8"
         >
           <div className="mb-6 flex items-center justify-between gap-4">
@@ -234,16 +225,6 @@ const Fellows = () => {
                 exit={reduceMotion ? undefined : { opacity: 0, x: 20 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
               >
-                <motion.h2
-                  id="teacher-fellows-heading"
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="text-2xl font-bold text-blue-950 sm:text-3xl"
-                >
-                  Participating Teacher Fellows
-                </motion.h2>
                 <p className="mt-3 max-w-3xl text-sm font-semibold leading-tight text-blue-950/80 sm:text-base">
                   Meet the teacher fellows that participate in local Boston
                   Public School and share meaningful science learning experience.
@@ -259,7 +240,7 @@ const Fellows = () => {
                   />
                   {teacherFellows.map((fellow, index) => (
                     <motion.article
-                      key={Fellows.name}
+                      key={fellow.name}
                       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.3 }}
@@ -302,62 +283,26 @@ const Fellows = () => {
                         </h3>
                       </div>
                       <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
-                          Teacher Fellow
-                        </p>
                         {fellow.school && (
-                          <p className="mt-1 text-sm font-semibold text-slate-600">
+                          <p className="text-sm font-semibold text-slate-600">
                             {fellow.school}
                           </p>
                         )}
-                        <h4 className="mt-5 text-lg font-bold text-blue-950">
-                          {fellow.scaffold}
-                        </h4>
-                        {fellow.description && (
-                          <p className="mt-2 leading-relaxed text-slate-700">
-                            {fellow.description}
-                          </p>
-                        )}
+                        <Link
+                          href={`/fellows/scaffolds#${fellow.scaffoldSlug}`}
+                          className="mt-5 inline-flex w-fit items-center rounded-full bg-blue-950 px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950"
+                        >
+                          View scaffold <span aria-hidden="true" className="ml-2">→</span>
+                        </Link>
                         {fellow.quote && (
-                          <>
-                            <button
-                              type="button"
-                              aria-expanded={openQuotes.has(fellow.name)}
-                              aria-controls={`quote-${index}`}
-                              onClick={() =>
-                                setOpenQuotes((current) => {
-                                  const next = new Set(current);
-                                  if (next.has(fellow.name)) {
-                                    next.delete(fellow.name);
-                                  } else {
-                                    next.add(fellow.name);
-                                  }
-                                  return next;
-                                })
-                              }
-                              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
-                            >
-                              {openQuotes.has(fellow.name)
-                                ? "Hide quote"
-                                : `${fellow.name}'s experience`}
-                            </button>
-                            {openQuotes.has(fellow.name) && (
-                              <motion.blockquote
-                                id={`quote-${index}`}
-                                initial={
-                                  reduceMotion ? false : { opacity: 0, y: 8 }
-                                }
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{
-                                  duration: 0.25,
-                                  ease: "easeOut",
-                                }}
-                                className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm italic leading-relaxed text-slate-700"
-                              >
-                                “{fellow.quote}”
-                              </motion.blockquote>
-                            )}
-                          </>
+                          <motion.blockquote
+                            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm italic leading-relaxed text-slate-700"
+                          >
+                            “{fellow.quote}”
+                          </motion.blockquote>
                         )}
                       </div>
                     </motion.article>
@@ -392,7 +337,7 @@ const Fellows = () => {
                     {additionalTeacherNames.map((teacher) => (
                       <li
                         key={teacher.name}
-                        className="rounded-2xl border border-white/40 bg-blue-950/65 px-4 py-3 text-left text-white shadow-md backdrop-blur-sm"
+                        className="rounded-2xl border border-yellow-500 bg-blue-950/65 px-4 py-3 text-left text-white shadow-md backdrop-blur-lg"
                       >
                         <p className="font-semibold">{teacher.name}</p>
                         <p className="mt-1 text-sm font-medium text-amber-200">{teacher.school}</p>

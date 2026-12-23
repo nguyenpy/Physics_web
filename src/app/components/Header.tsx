@@ -11,7 +11,7 @@ const messages = [
     highlight: "Science",
     heading: " makes sense when everyone can speak it",
     description:
-      "A work from Science-Literacy Teacher Leadership at BPS, a UMass Boston and Boston Public School partnership where elementary teachers lead their own classroom research. Explore the projects, publications, and team behind the work.",
+      "SLTL: A UMass Boston, Boston Public Schools and Department of Elementary and Secondary Education Collaborative.",
     image: Group2,
     imageAlt: "Students collaborating on a classroom project",
   },
@@ -96,9 +96,10 @@ const Header = () => {
             </a>
           </div>
 
-          <div className="mt-10 flex items-center gap-3 text-sm text-blue-800">
-            <span className="h-px w-10 bg-blue-400" />
-            <span>Real classrooms · Shared questions · Learning together</span>
+          <div className="mt-10 flex items-center gap-3 text-lg text-blue-950 font-bold
+           sm:text-lg">
+            <span className="h-px w-4 bg-blue-400" />
+            <span>A research-informed, teacher-led professional learning model</span>
           </div>
         </div>
 
